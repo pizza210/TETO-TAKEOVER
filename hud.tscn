@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bqa12sv78t3s"]
+
+[ext_resource type="Script" uid="uid://dhnhbdc5n81p7" path="res://hud.gd" id="1_37p78"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aqk2v"]
+bg_color = Color(0.6, 0.032328453, 0.054715887, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1370684140]
+script = ExtResource("1_37p78")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=124502992]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 320.0
+offset_bottom = 48.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_aqk2v")
+max_value = 6.0
+value = 6.0
+show_percentage = false
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1552691585]
+offset_left = 990.0
+offset_top = 12.0
+offset_right = 1111.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 32
+text = "Score: 0"
