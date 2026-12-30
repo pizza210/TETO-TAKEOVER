@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://ddtwnjqe3x1c3"]
 
 [ext_resource type="PackedScene" uid="uid://diluw216vcnsb" path="res://player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://brxeqmee5tie0" path="res://game.gd" id="1_e2o6t"]
 
 [node name="Game" type="Node2D" unique_id=295955954]
+script = ExtResource("1_e2o6t")
 
 [node name="Player" parent="." unique_id=958635021 instance=ExtResource("1_80nbo")]
 position = Vector2(640, 360)
+
+[node name="Lasers" type="Node2D" parent="." unique_id=168342618]
