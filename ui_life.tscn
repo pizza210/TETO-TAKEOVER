@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cyei0gakwqrrf"]
+
+[ext_resource type="Texture2D" uid="uid://bsl8q3sbs7w4t" path="res://bread.png" id="1_eo68o"]
+
+[node name="UILife" type="TextureRect" unique_id=1698416353]
+offset_left = 25.0
+offset_top = 65.0
+offset_right = 569.0
+offset_bottom = 609.0
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_eo68o")

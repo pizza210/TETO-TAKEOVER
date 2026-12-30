@@ -1,27 +1,42 @@
-[gd_scene format=3 uid="uid://bqa12sv78t3s"]
+[gd_scene format=3 uid="uid://d3f0xsuluk5xy"]
 
-[ext_resource type="Script" uid="uid://dhnhbdc5n81p7" path="res://hud.gd" id="1_37p78"]
+[ext_resource type="Script" uid="uid://bbdakx8dtmcid" path="res://hud.gd" id="1_64ctp"]
+[ext_resource type="FontFile" uid="uid://cesdi5osypu4s" path="res://assets/Bonus/kenvector_future.ttf" id="2_8sq4i"]
+[ext_resource type="PackedScene" uid="uid://cyei0gakwqrrf" path="res://ui_life.tscn" id="3_8sq4i"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aqk2v"]
-bg_color = Color(0.6, 0.032328453, 0.054715887, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_7jktm"]
+font = ExtResource("2_8sq4i")
+font_size = 48
 
-[node name="HUD" type="CanvasLayer" unique_id=1370684140]
-script = ExtResource("1_37p78")
+[node name="HUD" type="Control" unique_id=607380869]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_64ctp")
 
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=124502992]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 320.0
-offset_bottom = 48.0
-theme_override_styles/fill = SubResource("StyleBoxFlat_aqk2v")
-max_value = 6.0
-value = 6.0
-show_percentage = false
+[node name="Score" type="Label" parent="." unique_id=1360445228]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 15.0
+offset_right = 306.0
+offset_bottom = 82.0
+text = "SCORE: 9999"
+label_settings = SubResource("LabelSettings_7jktm")
 
-[node name="ScoreLabel" type="Label" parent="." unique_id=1552691585]
-offset_left = 990.0
-offset_top = 12.0
-offset_right = 1111.0
-offset_bottom = 57.0
-theme_override_font_sizes/font_size = 32
-text = "Score: 0"
+[node name="Lives" type="HBoxContainer" parent="." unique_id=69051390]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 65.0
+offset_right = 569.0
+offset_bottom = 609.0
+scale = Vector2(0.2, 0.2)
+
+[node name="UILife" parent="Lives" unique_id=1698416353 instance=ExtResource("3_8sq4i")]
+layout_mode = 2
+
+[node name="UILife2" parent="Lives" unique_id=250172163 instance=ExtResource("3_8sq4i")]
+layout_mode = 2
+
+[node name="UILife3" parent="Lives" unique_id=1598702824 instance=ExtResource("3_8sq4i")]
+layout_mode = 2

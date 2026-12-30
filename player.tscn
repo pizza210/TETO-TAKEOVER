@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://diluw216vcnsb"]
 
 [ext_resource type="Texture2D" uid="uid://dy2mid7h4nyof" path="res://assets/PNG/playerShip2_blue.png" id="1_4flbx"]
-[ext_resource type="Script" uid="uid://hgyp1molxnkw" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://hgyp1molxnkw" path="res://scripts/player.gd" id="1_onrkg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4flbx"]
 radius = 30.0
