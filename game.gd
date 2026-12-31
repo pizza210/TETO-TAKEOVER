@@ -9,6 +9,7 @@ extends Node2D
 @onready var player_spawn_area = $PlayerSpawnPos/PlayerSpawnArea
 
 var asteroid_scene = preload("res://asteroid.tscn")
+var max_asteroid := 10
 
 var score := 0:
 	set(value):
@@ -23,6 +24,12 @@ var lives: int:
 func _ready():
 	$MUSIC.play()
 	$DeploySound.play()
+	var timer = Timer.new()
+	timer.wait_time = 2.0
+	timer.autostart = true
+	timer.timeout.connect(spawn_random_asteroid)
+	add_child(timer)
+	
 	game_over_screen.visible = false
 	score = 0
 	lives = 3
@@ -69,3 +76,26 @@ func _on_player_died():
 	else:
 		await get_tree().create_timer(1).timeout
 		player.respawn(player_spawn_pos.global_position)
+
+func spawn_random_asteroid():
+	if asteroids.get_child_count() >= max_asteroid:
+		return
+		
+	var screen = get_viewport_rect().size
+	var pos: Vector2
+	
+	match randi_range(0, 3):
+		0: pos = Vector2(randf_range(0, screen.x), 0)
+	
+	var a = asteroid_scene.instantiate()
+	a.global_position = pos
+	a.size = Asteroid.AsteroidSize.LARGE
+	a.exploded.connect(_on_asteroid_exploded)
+	asteroids.add_child(a)
+	
+func _unhandled_input(event):
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().quit()
+
+func _on_timer_timeout() -> void:
+	pass 

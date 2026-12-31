@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://grea26s0andg"]
 
 [ext_resource type="Script" uid="uid://m0thehacr6sd" path="res://asteroid.gd" id="1_p0ukn"]
-[ext_resource type="Texture2D" uid="uid://bk644mn4q1ekv" path="res://assets/PNG/Meteors/meteorGrey_big4.png" id="2_gm5ib"]
+[ext_resource type="Texture2D" uid="uid://cscimotqa84ck" path="res://teto4.png" id="2_gm5ib"]
 [ext_resource type="Shape2D" uid="uid://dxbwhbsrtkm6x" path="res://resounces/new_circle_shape.tres" id="3_gm5ib"]
 
 [node name="Asteroid" type="Area2D" unique_id=2010930387]
@@ -10,6 +10,7 @@ collision_mask = 11
 script = ExtResource("1_p0ukn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1197977660]
+scale = Vector2(0.18, 0.18)
 texture = ExtResource("2_gm5ib")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1989839837]

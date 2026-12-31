@@ -123,3 +123,9 @@ amount = 30
 lifetime = 140.0
 preprocess = 280.0
 process_material = SubResource("ParticleProcessMaterial_6vqwg")
+
+[node name="Timer" type="Timer" parent="." unique_id=1071721833]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

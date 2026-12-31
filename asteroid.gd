@@ -30,15 +30,15 @@ func _ready ():
 	match size:
 		AsteroidSize.LARGE:
 			speed = randf_range(50, 100)
-			sprite.texture = preload("res://assets/PNG/Meteors/meteorGrey_big4.png")
+			sprite.texture = preload("res://teto4.png")
 			cshape.set_deferred("shape", preload("res://resounces/new_circle_shape.tres"))
 		AsteroidSize.MEDIUM:
 			speed = randf_range(100, 150)
-			sprite.texture = preload("res://assets/PNG/Meteors/meteorGrey_med2.png")
+			sprite.texture = preload("res://assets/tetoo2.png")
 			cshape.set_deferred("shape", preload("res://resounces/med2colli.tres"))
 		AsteroidSize.SMALL:
 			speed = randf_range(100, 200)
-			sprite.texture = preload("res://assets/PNG/Meteors/meteorGrey_tiny1.png")
+			sprite.texture = preload("res://assets/tetoo.png")
 			cshape.set_deferred("shape", preload("res://resounces/tiny1.tres"))
 	print(speed)
 	
