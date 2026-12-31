@@ -4,6 +4,35 @@
 [ext_resource type="PackedScene" uid="uid://diluw216vcnsb" path="res://player.tscn" id="2_jwaa1"]
 [ext_resource type="PackedScene" uid="uid://grea26s0andg" path="res://asteroid.tscn" id="3_e48sv"]
 [ext_resource type="PackedScene" uid="uid://d3f0xsuluk5xy" path="res://hud.tscn" id="4_m8yj6"]
+[ext_resource type="PackedScene" uid="uid://3rptyapr66p0" path="res://game_over_screen.tscn" id="5_jwaa1"]
+[ext_resource type="PackedScene" uid="uid://c4ffreisd4ad2" path="res://player_spawn_area.tscn" id="6_e48sv"]
+[ext_resource type="AudioStream" uid="uid://bks1l2pkntv1u" path="res://assets/Bonus/sfx_laser1.ogg" id="7_m8yj6"]
+[ext_resource type="AudioStream" uid="uid://dp62akvcib7wi" path="res://assets/Bonus/sfx_twoTone.ogg" id="8_krunx"]
+[ext_resource type="AudioStream" uid="uid://bquohmm0cbgkr" path="res://assets/Bonus/mixkit-space-deploy-whizz-3003.wav" id="9_x8pbt"]
+[ext_resource type="AudioStream" uid="uid://bt4l4ybxi1la8" path="res://assets/Bonus/mixkit-neutral-bot-pinbal-tone-3137.wav" id="10_lfna2"]
+[ext_resource type="AudioStream" uid="uid://cfxoow0yjxvt2" path="res://sounds/Hatsune Miku & Kasane Teto - Mesmerizer.mp3" id="11_m26gy"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2b28d"]
+particle_flag_disable_z = true
+particle_flag_inherit_emitter_scale = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 360, 1)
+spread = 0.0
+initial_velocity_min = -10.0
+initial_velocity_max = -10.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6vqwg"]
+particle_flag_disable_z = true
+particle_flag_inherit_emitter_scale = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 360, 1)
+spread = 0.0
+initial_velocity_min = -30.0
+initial_velocity_max = -30.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 3.0
 
 [node name="Game" type="Node2D" unique_id=295955954]
 script = ExtResource("1_ljdu6")
@@ -35,7 +64,6 @@ position = Vector2(1108, 264)
 
 [node name="Asteroid4" parent="Asteroids" unique_id=1399492321 instance=ExtResource("3_e48sv")]
 position = Vector2(290, 138)
-size = 0
 
 [node name="Asteroid2" parent="Asteroids" unique_id=1990201255 instance=ExtResource("3_e48sv")]
 position = Vector2(680, 585)
@@ -44,5 +72,54 @@ position = Vector2(680, 585)
 
 [node name="HUD" parent="UI" unique_id=607380869 instance=ExtResource("4_m8yj6")]
 
+[node name="GameOverScreen" parent="UI" unique_id=1698811 instance=ExtResource("5_jwaa1")]
+visible = false
+
 [node name="PlayerSpawnPos" type="Node2D" parent="." unique_id=57111787]
 position = Vector2(640, 360)
+
+[node name="PlayerSpawnArea" parent="PlayerSpawnPos" unique_id=1582143657 instance=ExtResource("6_e48sv")]
+
+[node name="LaserSound" type="AudioStreamPlayer2D" parent="." unique_id=145625070]
+stream = ExtResource("7_m8yj6")
+
+[node name="TETOSOUND" type="AudioStreamPlayer2D" parent="." unique_id=905258138]
+stream = ExtResource("8_krunx")
+
+[node name="DeploySound" type="AudioStreamPlayer2D" parent="." unique_id=1642958966]
+stream = ExtResource("9_x8pbt")
+
+[node name="GameOverSound" type="AudioStreamPlayer2D" parent="." unique_id=1822299547]
+stream = ExtResource("10_lfna2")
+
+[node name="MUSIC" type="AudioStreamPlayer2D" parent="." unique_id=1744323105]
+stream = ExtResource("11_m26gy")
+volume_db = -8.0
+autoplay = true
+parameters/looping = true
+
+[node name="BackgroundStar" type="Node2D" parent="." unique_id=53430053]
+
+[node name="StarB" type="GPUParticles2D" parent="BackgroundStar" unique_id=1975121256]
+z_index = -100
+position = Vector2(1300, 360)
+amount = 1000
+lifetime = 140.0
+preprocess = 280.0
+process_material = SubResource("ParticleProcessMaterial_2b28d")
+
+[node name="StarM" type="GPUParticles2D" parent="BackgroundStar" unique_id=1562394437]
+z_index = -95
+position = Vector2(1300, 360)
+amount = 250
+lifetime = 140.0
+preprocess = 280.0
+process_material = SubResource("ParticleProcessMaterial_6vqwg")
+
+[node name="StarF" type="GPUParticles2D" parent="BackgroundStar" unique_id=1641011601]
+z_index = -90
+position = Vector2(1300, 360)
+amount = 30
+lifetime = 140.0
+preprocess = 280.0
+process_material = SubResource("ParticleProcessMaterial_6vqwg")

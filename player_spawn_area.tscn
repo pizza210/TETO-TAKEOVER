@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c4ffreisd4ad2"]
+
+[ext_resource type="Script" uid="uid://dnpjoi8q8hyv0" path="res://player_spawn_area.gd" id="1_5g5fa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5g5fa"]
+radius = 110.65261
+
+[node name="PlayerSpawnArea" type="Area2D" unique_id=1582143657]
+collision_layer = 16
+collision_mask = 4
+script = ExtResource("1_5g5fa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=618821588]
+shape = SubResource("CircleShape2D_5g5fa")

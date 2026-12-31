@@ -5,6 +5,8 @@ extends Node2D
 @onready var asteroids = $Asteroids
 @onready var hud = $UI/HUD
 @onready var player_spawn_pos = $PlayerSpawnPos
+@onready var game_over_screen = $UI/GameOverScreen
+@onready var player_spawn_area = $PlayerSpawnPos/PlayerSpawnArea
 
 var asteroid_scene = preload("res://asteroid.tscn")
 
@@ -13,12 +15,15 @@ var score := 0:
 		score = value
 		hud.score = score
 
-var lives = 3:
+var lives: int:
 	set(value):
 		lives = value
 		hud.init_lives(lives)
 
 func _ready():
+	$MUSIC.play()
+	$DeploySound.play()
+	game_over_screen.visible = false
 	score = 0
 	lives = 3
 	player.connect("laser_shot", _on_player_laser_shot)
@@ -31,9 +36,11 @@ func _process(delta):
 		get_tree().reload_current_scene()
 	
 func _on_player_laser_shot(laser):
+	$LaserSound.play()
 	lasers.add_child(laser)
 
 func _on_asteroid_exploded(pos, size, points):
+	$TETOSOUND.play()
 	score += points
 	for i in range(2):
 		match size:
@@ -53,10 +60,12 @@ func spawn_asteroid(pos, size):
 	asteroids.call_deferred("add_child", a)
 
 func _on_player_died():
+	$GameOverSound.play()
 	lives -= 1
 	print(lives)
 	if lives <= 0:
-		get_tree().reload_current_scene()
+		await get_tree().create_timer(1).timeout
+		game_over_screen.visible = true
 	else:
 		await get_tree().create_timer(1).timeout
 		player.respawn(player_spawn_pos.global_position)
